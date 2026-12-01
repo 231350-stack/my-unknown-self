@@ -336,6 +336,28 @@
       object-position: center top !important;
     }
   }
+  /* メガネオーバーレイ：顔画像(1980x1080)に対して
+     width=26%(514px), y=36%(388px), 横中央配置 */
+  #glasses-img {
+    position: fixed;
+    /* 顔画像は100vw×100vh(cover)で表示されるため、
+       メガネは顔幅の26% = 26vw, 縦位置は顔高さの36% = 36vh */
+    width: 26vw;
+    height: auto;
+    /* 横：中央, 縦：顔の目の高さ(36%)から自身の高さの半分を引く */
+    left: 50%;
+    top: 36vh;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  @media (max-width: 767px) {
+    #glasses-img {
+      /* スマホは縦長のため顔が拡大されている。顔の実表示幅に合わせる */
+      width: 56vw;
+      top: 36vh;
+    }
+  }
   </style>
 </head>
 <body>
@@ -356,6 +378,9 @@
   object-position: center top;
   z-index: 0;
 ">
+
+  <!-- メガネオーバーレイ -->
+  <img id="glasses-img" src="glasses.png" alt="メガネ">
 
   <!-- ステータス -->
   <div class="status-text" id="statusText">待機中</div>
